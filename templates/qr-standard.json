@@ -1,0 +1,90 @@
+{
+  "name": "QR Code Standard",
+  "description": "Étiquette QR code avec titre et description",
+  "category": "qr",
+  "size": {
+    "width": 60,
+    "height": 30,
+    "unit": "mm"
+  },
+  "fields": [
+    {
+      "name": "content",
+      "label": "Contenu QR",
+      "type": "text",
+      "required": true,
+      "placeholder": "URL ou texte à encoder"
+    },
+    {
+      "name": "title",
+      "label": "Titre",
+      "type": "text",
+      "required": true,
+      "placeholder": "Titre de l'étiquette"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "text",
+      "required": false,
+      "placeholder": "Description optionnelle"
+    },
+    {
+      "name": "__fontSize__",
+      "label": "Taille police",
+      "type": "range",
+      "min": 8,
+      "max": 24,
+      "default": 14,
+      "required": false
+    },
+    {
+      "name": "__showSignature__",
+      "label": "Signature Abricot Labs",
+      "type": "checkbox",
+      "default": false,
+      "required": false
+    }
+  ],
+  "elements": [
+    {
+      "type": "qrcode",
+      "field": "content",
+      "x": 2,
+      "y": 3,
+      "width": 24,
+      "height": 24,
+      "margin": 0
+    },
+    {
+      "type": "text",
+      "field": "title",
+      "x": 28,
+      "y": 5,
+      "width": 30,
+      "fontSizeField": "__fontSize__",
+      "fontSize": 14,
+      "bold": true,
+      "wrap": true
+    },
+    {
+      "type": "text",
+      "field": "description",
+      "x": 28,
+      "y": 18,
+      "width": 30,
+      "fontSize": 9,
+      "color": "#333333",
+      "wrap": true
+    },
+    {
+      "type": "signature",
+      "conditionalField": "__showSignature__",
+      "x": 45,
+      "y": 26,
+      "width": 14,
+      "height": 3
+    }
+  ]
+}
+

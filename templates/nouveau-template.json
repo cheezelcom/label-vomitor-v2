@@ -1,0 +1,46 @@
+{
+  "name": "date de fabrication",
+  "description": "",
+  "category": "qr",
+  "size": {
+    "width": 60,
+    "height": 30,
+    "unit": "mm"
+  },
+  "fields": [
+    {
+      "name": "content",
+      "label": "Contenu",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "title",
+      "label": "Titre",
+      "type": "text",
+      "required": false
+    }
+  ],
+  "elements": [
+    {
+      "type": "image",
+      "x": 28.5,
+      "y": 0.6666666666666666,
+      "width": 31.5,
+      "height": 28.333333333333332,
+      "src": "/uploads/img-1766092516742.png",
+      "filename": "etchebest.png"
+    },
+    {
+      "type": "text",
+      "x": 1.7,
+      "y": 1.7,
+      "width": 25.8,
+      "height": 9.2,
+      "value": "Texte",
+      "fontSize": 57,
+      "color": "#000000",
+      "bold": false
+    }
+  ]
+}

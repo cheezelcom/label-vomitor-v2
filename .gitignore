@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Output files
+output/*.png
+
+# Uploaded files
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Temp files
+uploads/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+

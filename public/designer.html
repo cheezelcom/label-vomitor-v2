@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Étiqueteuse - Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/designer.css">
+</head>
+<body>
+    <div class="designer">
+        <!-- Header -->
+        <header class="designer-header">
+            <div class="header-left">
+                <a href="/" class="back-btn">← Retour</a>
+                <input type="text" class="template-name" id="template-name" value="Nouveau Template" placeholder="Nom du template">
+            </div>
+            <div class="header-center">
+                <div class="size-controls">
+                    <label>Largeur</label>
+                    <input type="number" id="canvas-width" value="60" min="10" max="200" step="1">
+                    <label>Hauteur</label>
+                    <input type="number" id="canvas-height" value="30" min="10" max="300" step="1">
+                    <select id="canvas-unit">
+                        <option value="mm" selected>mm</option>
+                        <option value="in">pouces</option>
+                    </select>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-secondary" id="btn-preview">Aperçu</button>
+                <button class="btn btn-secondary" id="btn-export">Exporter JSON</button>
+                <button class="btn btn-primary" id="btn-save">Sauvegarder</button>
+            </div>
+        </header>
+
+        <!-- Main -->
+        <div class="designer-main">
+            <!-- Toolbox -->
+            <aside class="toolbox">
+                <h3>Éléments</h3>
+                <div class="tool-group">
+                    <button class="tool-btn" data-type="text" title="Texte">
+                        <span class="tool-icon">T</span>
+                        <span>Texte</span>
+                    </button>
+                    <button class="tool-btn" data-type="qrcode" title="QR Code">
+                        <span class="tool-icon">⬡</span>
+                        <span>QR Code</span>
+                    </button>
+                    <button class="tool-btn" data-type="barcode" title="Code-barres">
+                        <span class="tool-icon">║║║</span>
+                        <span>Code-barres</span>
+                    </button>
+                    <button class="tool-btn" data-type="line" title="Ligne">
+                        <span class="tool-icon">─</span>
+                        <span>Ligne</span>
+                    </button>
+                    <button class="tool-btn" data-type="rect" title="Rectangle">
+                        <span class="tool-icon">▢</span>
+                        <span>Rectangle</span>
+                    </button>
+                    <button class="tool-btn" data-type="date" title="Date auto">
+                        <span class="tool-icon">📅</span>
+                        <span>Date auto</span>
+                    </button>
+                    <button class="tool-btn" data-type="signature" title="Signature">
+                        <span class="tool-icon">🍑</span>
+                        <span>Signature</span>
+                    </button>
+                    <button class="tool-btn" data-type="image" title="Image" id="btn-add-image">
+                        <span class="tool-icon">🖼</span>
+                        <span>Image</span>
+                    </button>
+                    <input type="file" id="image-upload" accept=".png,.jpg,.jpeg,.svg" hidden>
+                </div>
+                
+                <h3>Champs</h3>
+                <div class="fields-list" id="fields-list">
+                    <div class="field-item" data-field="content">
+                        <span>content</span>
+                        <button class="field-delete" title="Supprimer">×</button>
+                    </div>
+                    <div class="field-item" data-field="title">
+                        <span>title</span>
+                        <button class="field-delete" title="Supprimer">×</button>
+                    </div>
+                </div>
+                <button class="btn btn-sm btn-outline" id="btn-add-field">+ Ajouter champ</button>
+            </aside>
+
+            <!-- Canvas Area -->
+            <div class="canvas-area">
+                <div class="canvas-container" id="canvas-container">
+                    <div class="canvas-wrapper" id="canvas-wrapper">
+                        <!-- Elements will be added here -->
+                    </div>
+                    <div class="canvas-grid" id="canvas-grid"></div>
+                </div>
+                <div class="zoom-controls">
+                    <button id="zoom-out">−</button>
+                    <span id="zoom-level">100%</span>
+                    <button id="zoom-in">+</button>
+                    <button id="zoom-fit">Fit</button>
+                </div>
+            </div>
+
+            <!-- Properties Panel -->
+            <aside class="properties-panel" id="properties-panel">
+                <h3>Propriétés</h3>
+                <div class="no-selection">
+                    <p>Sélectionnez un élément</p>
+                </div>
+                <div class="properties-content" id="properties-content" style="display: none;">
+                    <!-- Dynamic properties -->
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div class="modal" id="preview-modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Aperçu</h2>
+                <button class="modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="preview-image" id="preview-image"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Field Modal -->
+    <div class="modal" id="field-modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>Nouveau champ</h2>
+                <button class="modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Nom du champ</label>
+                    <input type="text" id="new-field-name" placeholder="ex: product">
+                </div>
+                <div class="form-group">
+                    <label>Label</label>
+                    <input type="text" id="new-field-label" placeholder="ex: Produit">
+                </div>
+                <div class="form-group">
+                    <label>Type</label>
+                    <select id="new-field-type">
+                        <option value="text">Texte</option>
+                        <option value="textarea">Texte long</option>
+                        <option value="number">Nombre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="new-field-required"> Obligatoire
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary modal-close">Annuler</button>
+                <button class="btn btn-primary" id="btn-confirm-field">Ajouter</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/designer.js"></script>
+</body>
+</html>
+

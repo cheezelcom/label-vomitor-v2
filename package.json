@@ -1,0 +1,23 @@
+{
+  "name": "etiqueteuse",
+  "version": "1.0.0",
+  "description": "Générateur d'étiquettes avec API REST pour impression thermique",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["label", "printer", "thermal", "qrcode", "shipping"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "canvas": "^2.11.2",
+    "qrcode": "^1.5.3",
+    "bwip-js": "^4.1.1",
+    "multer": "^1.4.5-lts.1",
+    "uuid": "^9.0.0"
+  }
+}
+

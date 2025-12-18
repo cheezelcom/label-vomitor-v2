@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Étiqueteuse - Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">◇</span>
+                    <span class="logo-text">Étiqueteuse</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-view="print">
+                    <span class="nav-icon">⎙</span>
+                    <span>Imprimer</span>
+                </a>
+                <a href="#" class="nav-item" data-view="templates">
+                    <span class="nav-icon">☰</span>
+                    <span>Templates</span>
+                </a>
+                <a href="#" class="nav-item" data-view="settings">
+                    <span class="nav-icon">⚙</span>
+                    <span>Paramètres</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="api-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">API Active</span>
+                </div>
+                <code class="api-url">:3000/api</code>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Print View -->
+            <section class="view view-print active" id="view-print">
+                <header class="view-header">
+                    <h1>Nouvelle Étiquette</h1>
+                    <div class="header-actions">
+                        <select id="printer-select" class="select">
+                            <option value="">Imprimante par défaut</option>
+                        </select>
+                    </div>
+                </header>
+
+                <div class="print-layout">
+                    <!-- Template Selection -->
+                    <div class="template-selector">
+                        <h3>Choisir un template</h3>
+                        <div class="template-tabs">
+                            <button class="tab-btn active" data-category="qr">QR Code</button>
+                            <button class="tab-btn" data-category="shipping">Expédition</button>
+                        </div>
+                        <div class="template-grid" id="template-grid">
+                            <!-- Templates loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Form -->
+                    <div class="form-container">
+                        <form id="print-form" class="form">
+                            <div id="form-fields">
+                                <!-- Fields loaded dynamically -->
+                                <p class="form-placeholder">Sélectionnez un template</p>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="btn-preview">
+                                    Aperçu
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <span class="btn-icon">⎙</span>
+                                    Imprimer
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Preview -->
+                    <div class="preview-container">
+                        <div class="preview-header">
+                            <span>Aperçu</span>
+                            <span class="preview-size" id="preview-size">--</span>
+                        </div>
+                        <div class="preview-wrapper">
+                            <div class="preview-content" id="preview-content">
+                                <div class="preview-placeholder">
+                                    <span>◇</span>
+                                    <p>Aperçu de l'étiquette</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="preview-actions">
+                            <a href="#" class="btn btn-outline" id="btn-download" download="etiquette.png">
+                                Télécharger PNG
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Templates View -->
+            <section class="view view-templates" id="view-templates">
+                <header class="view-header">
+                    <h1>Gestion des Templates</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-outline" id="btn-import">
+                            Importer
+                        </button>
+                        <a href="/designer.html" class="btn btn-primary">
+                            ✎ Designer visuel
+                        </a>
+                    </div>
+                </header>
+
+                <div class="templates-list" id="templates-list">
+                    <!-- Templates loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section class="view view-settings" id="view-settings">
+                <header class="view-header">
+                    <h1>Paramètres</h1>
+                </header>
+
+                <div class="settings-content">
+                    <div class="settings-section">
+                        <h3>Imprimante</h3>
+                        <div class="settings-group">
+                            <label>Imprimante par défaut</label>
+                            <select id="default-printer" class="select">
+                                <option value="">Système par défaut</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Templates par défaut</h3>
+                        <div class="settings-group">
+                            <label>QR Code</label>
+                            <select id="default-qr-template" class="select">
+                                <option value="">Aucun</option>
+                            </select>
+                        </div>
+                        <div class="settings-group">
+                            <label>Expédition</label>
+                            <select id="default-shipping-template" class="select">
+                                <option value="">Aucun</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>API</h3>
+                        <div class="api-info">
+                            <p>Endpoint de base:</p>
+                            <code id="api-base-url">http://localhost:3000/api</code>
+                            
+                            <div class="api-examples">
+                                <h4>Exemples d'utilisation</h4>
+                                <div class="code-block">
+                                    <span class="code-label">Générer une étiquette</span>
+                                    <pre>POST /api/generate
+{
+  "templateId": "qr-standard",
+  "data": {
+    "content": "https://example.com",
+    "title": "Mon Produit"
+  }
+}</pre>
+                                </div>
+                                <div class="code-block">
+                                    <span class="code-label">Imprimer directement</span>
+                                    <pre>POST /api/print
+{
+  "templateId": "shipping-standard",
+  "data": {
+    "sender": { "name": "..." },
+    "recipient": { "name": "...", "city": "..." }
+  },
+  "copies": 1
+}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Template Editor -->
+    <div class="modal" id="modal-template">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="modal-template-title">Nouveau Template</h2>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="template-form">
+                    <div class="template-editor">
+                        <div class="editor-basics">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nom</label>
+                                    <input type="text" name="name" required placeholder="Nom du template">
+                                </div>
+                                <div class="form-group">
+                                    <label>Catégorie</label>
+                                    <select name="category" required>
+                                        <option value="qr">QR Code</option>
+                                        <option value="shipping">Expédition</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <input type="text" name="description" placeholder="Description optionnelle">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Largeur</label>
+                                    <input type="number" name="width" step="0.1" required placeholder="60">
+                                </div>
+                                <div class="form-group">
+                                    <label>Hauteur</label>
+                                    <input type="number" name="height" step="0.1" required placeholder="30">
+                                </div>
+                                <div class="form-group">
+                                    <label>Unité</label>
+                                    <select name="unit">
+                                        <option value="mm">mm</option>
+                                        <option value="in">pouces</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="editor-json">
+                            <label>Configuration avancée (JSON)</label>
+                            <textarea name="json" id="template-json" rows="15" placeholder="{ ... }"></textarea>
+                            <p class="form-hint">Définissez les champs et éléments du template</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="modal-cancel">Annuler</button>
+                <button type="button" class="btn btn-primary" id="modal-save">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div class="modal" id="modal-import">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Importer un Template</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="drop-zone" id="drop-zone">
+                    <span class="drop-icon">📄</span>
+                    <p>Glissez un fichier JSON ici</p>
+                    <span>ou</span>
+                    <label class="btn btn-outline">
+                        Parcourir
+                        <input type="file" id="file-input" accept=".json" hidden>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
+

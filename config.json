@@ -1,0 +1,13 @@
+{
+  "defaultTemplates": {
+    "qr": "date-ouverture",
+    "shipping": "shipping-standard"
+  },
+  "printerSettings": {
+    "defaultPrinter": "VLabel_Printer_1",
+    "allowedPrinters": [
+      "VLabel_Printer_1"
+    ],
+    "filterEnabled": true
+  }
+}

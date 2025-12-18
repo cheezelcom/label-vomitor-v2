@@ -1,0 +1,48 @@
+{
+  "name": "QR Code Minimal",
+  "description": "QR code avec titre uniquement",
+  "category": "qr",
+  "size": {
+    "width": 60,
+    "height": 30,
+    "unit": "mm"
+  },
+  "fields": [
+    {
+      "name": "content",
+      "label": "Contenu QR",
+      "type": "text",
+      "required": true,
+      "placeholder": "URL ou texte"
+    },
+    {
+      "name": "title",
+      "label": "Titre",
+      "type": "text",
+      "required": true,
+      "placeholder": "Titre"
+    }
+  ],
+  "elements": [
+    {
+      "type": "qrcode",
+      "field": "content",
+      "x": 2,
+      "y": 2,
+      "width": 26,
+      "height": 26,
+      "margin": 0
+    },
+    {
+      "type": "text",
+      "field": "title",
+      "x": 30,
+      "y": 10,
+      "width": 28,
+      "fontSize": 16,
+      "bold": true,
+      "wrap": true
+    }
+  ]
+}
+
